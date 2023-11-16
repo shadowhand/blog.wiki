@@ -1,11 +1,8 @@
 _Last updated: 2023-11-16_
 
 The [Localstack Docker Compose example][localstack-docker-compose] is incomplete if you have other
-Docker containers that need to communicate with Localstack.
-
-[localstack-docker-compose]: https://github.com/localstack/localstack/blob/master/docker-compose.yml
-
-The trick is to create a network alias for `localhost.localstack.cloud` (which normally points to `127.0.0.1`):
+Docker containers that need to communicate with Localstack. The trick is to create a network alias
+for `localhost.localstack.cloud` (which normally points to `127.0.0.1`):
 
 ```yml
 version: "3.8"
@@ -33,4 +30,5 @@ Note the last `networks` section, which is not in the Localstack example. This l
 [network aliases][docker-net-alias] to point network access to `localhost.localstack.cloud`
 to the `localstack` service container.
 
+[localstack-docker-compose]: https://github.com/localstack/localstack/blob/master/docker-compose.yml
 [docker-net-alias]: https://docs.docker.com/compose/compose-file/05-services/#aliases
